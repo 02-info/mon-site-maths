@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Contact NeoMaths</title>
-<meta name="claude:search" content="Page de contact du site de soutien scolaire NeoMaths, avec un espace de connexion pour les élèves. On déplace les sommets d'un triangle dans une bulle, on choisit e-mail ou Instagram, on remplit un formulaire. Style vif : citron vert, corail, vert profond, personnages géométriques qui suivent le curseur.">
-<meta name="description" content="Une question sur les cours ou les exercices ? Contacte NeoMaths par le formulaire, par e-mail ou sur Instagram.">
+<meta name="claude:search" content="Page de contact du site de soutien scolaire NeoMaths, avec un espace de connexion pour les élèves. On déplace les sommets d'un triangle dans une bulle, on choisit e-mail, WhatsApp ou Instagram, on remplit un formulaire. Style vif : citron vert, corail, vert profond, personnages géométriques qui suivent le curseur.">
+<meta name="description" content="Une question sur les cours ou les exercices ? Contacte NeoMaths par le formulaire, par e-mail, sur WhatsApp ou sur Instagram.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap">
@@ -47,7 +47,7 @@ nav a:hover,nav a[aria-current]{background:var(--lime)}
 
 .ch{background:var(--green);color:#fff;padding:clamp(56px,7vw,100px) 0}
 .ch .w>p{margin:14px 0 34px;font-size:19px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;border-radius:36px;padding:24px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .card:hover{transform:translateY(-10px) rotate(-1.5deg)}.card:nth-child(2):hover{transform:translateY(-10px) rotate(1.5deg)}
 .card svg{width:100%;height:220px;margin-bottom:18px}
@@ -110,7 +110,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(44px,6vw,80px) 0 28px}
 <div id="v-contact">
 <section class="hero" id="contact"><svg id="pro" viewBox="0 0 900 460" aria-hidden="true"></svg>
 <div class="w"><div><h1>Parlons ensemble.</h1><p>Une question sur un cours, un exercice ou une idée pour la plateforme ? Écris-nous.</p>
-<div class="go"><a class="btn" href="#ecrire">Écrire un message</a><a class="btn alt" href="https://www.instagram.com/omar__ait_38/">Voir Instagram</a></div></div>
+<div class="go"><a class="btn" href="#ecrire">Écrire un message</a><a class="btn alt" href="https://wa.me/212621678259">Ouvrir WhatsApp</a></div></div>
 <div><svg id="tri" viewBox="0 0 600 590" role="group" aria-label="Triangle à manipuler dans une bulle"></svg><p id="fact" aria-live="polite"></p></div></div>
 <div class="ruler" id="ruler" aria-hidden="true"></div></section>
 
@@ -137,7 +137,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(44px,6vw,80px) 0 28px}
 
 <footer><div class="w"><div class="ft"><div><a class="brand" href="#contact">NeoMaths</a><p>Comprendre, apprendre et réussir.<br>Le soutien scolaire au collège.</p></div>
 <div><h3>NeoMaths</h3><a href="#contact">Accueil</a><a href="#ecrire">Nous contacter</a><a href="#connexion">Se connecter</a></div>
-<div><h3>Restons en contact</h3><a href="mailto:forlife12c@gmail.com">E-mail</a><a href="https://www.instagram.com/omar__ait_38/">Instagram</a></div></div>
+<div><h3>Restons en contact</h3><a href="mailto:forlife12c@gmail.com">E-mail</a><a href="https://wa.me/212621678259">WhatsApp</a><a href="https://www.instagram.com/omar__ait_38/">Instagram</a></div></div>
 <div class="end"><span>© NeoMaths</span><span>Mathématiques, physique-chimie, collège</span></div></div></footer>
 
 <script>{
@@ -155,6 +155,7 @@ $('ruler').innerHTML=Array.from({length:40},(_,i)=>`<i>${i}</i>`).join('');
 // Cartes
 $('cards').innerHTML=[
 ['mailto:forlife12c@gmail.com','E-mail','forlife12c@gmail.com','#ffb9dc',`<rect x="25" y="40" width="210" height="140" rx="20" fill="#fff" stroke="${I}" stroke-width="5"/><path d="M29 52 130 122 231 52" fill="#ff5b3e" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(100,72,17)+eye(160,72,17)}<path d="M112 146q18 16 36 0" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`],
+['https://wa.me/212621678259','WhatsApp','Ouvrir la conversation','#c9f558',`<path d="M52 190l14-42a86 82 0 1 1 32 28Z" fill="#1fae5d" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(112,90,20)+eye(162,90,20)}<path d="M108 130q29 34 58 0Z" fill="${I}" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`],
 ['https://www.instagram.com/omar__ait_38/','Instagram','@omar__ait_38','#ff5b3e',`<path d="M88 56l12-24h60l12 24" fill="#ffb9dc" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><rect x="28" y="54" width="204" height="130" rx="26" fill="#ffb9dc" stroke="${I}" stroke-width="5"/><circle cx="130" cy="119" r="52" fill="#fff" stroke="${I}" stroke-width="5"/>${eye(130,119,34)}<circle cx="205" cy="80" r="8" fill="#c9f558" stroke="${I}" stroke-width="4"/>`]
 ].map(([h,t,s,c,g])=>`<a class="card" href="${h}" style="background:${c}"><svg viewBox="0 0 260 210" aria-hidden="true">${g}</svg><h3>${t}</h3><span>${s}</span></a>`).join('');
 
