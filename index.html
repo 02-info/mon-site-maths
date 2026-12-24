@@ -137,7 +137,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(44px,6vw,80px) 0 28px}
 
 <footer><div class="w"><div class="ft"><div><a class="brand" href="#contact">NeoMaths</a><p>Comprendre, apprendre et réussir.<br>Le soutien scolaire au collège.</p></div>
 <div><h3>NeoMaths</h3><a href="#contact">Accueil</a><a href="#ecrire">Nous contacter</a><a href="#connexion">Se connecter</a></div>
-<div><h3>Restons en contact</h3><a href="mailto:forlife12c@gmail.com">E-mail</a><a href="https://wa.me/212621678259">WhatsApp</a><a href="https://www.instagram.com/omar__ait_38/">Instagram</a></div></div>
+<div><h3>Restons en contact</h3><a href="mailto:for.life12c@gmail.com">E-mail</a><a href="https://wa.me/212621678259">WhatsApp</a><a href="https://www.instagram.com/omar__ait_38/">Instagram</a></div></div>
 <div class="end"><span>© NeoMaths</span><span>Mathématiques, physique-chimie, collège</span></div></div></footer>
 
 <script>{
@@ -154,7 +154,7 @@ $('ruler').innerHTML=Array.from({length:40},(_,i)=>`<i>${i}</i>`).join('');
 
 // Cartes
 $('cards').innerHTML=[
-['mailto:forlife12c@gmail.com','E-mail','forlife12c@gmail.com','#ffb9dc',`<rect x="25" y="40" width="210" height="140" rx="20" fill="#fff" stroke="${I}" stroke-width="5"/><path d="M29 52 130 122 231 52" fill="#ff5b3e" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(100,72,17)+eye(160,72,17)}<path d="M112 146q18 16 36 0" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`],
+['mailto:for.life12c@gmail.com','E-mail','for.life12c@gmail.com','#ffb9dc',`<rect x="25" y="40" width="210" height="140" rx="20" fill="#fff" stroke="${I}" stroke-width="5"/><path d="M29 52 130 122 231 52" fill="#ff5b3e" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(100,72,17)+eye(160,72,17)}<path d="M112 146q18 16 36 0" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`],
 ['https://wa.me/212621678259','WhatsApp','Ouvrir la conversation','#c9f558',`<path d="M52 190l14-42a86 82 0 1 1 32 28Z" fill="#1fae5d" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(112,90,20)+eye(162,90,20)}<path d="M108 130q29 34 58 0Z" fill="${I}" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`],
 ['https://www.instagram.com/omar__ait_38/','Instagram','@omar__ait_38','#ff5b3e',`<path d="M88 56l12-24h60l12 24" fill="#ffb9dc" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><rect x="28" y="54" width="204" height="130" rx="26" fill="#ffb9dc" stroke="${I}" stroke-width="5"/><circle cx="130" cy="119" r="52" fill="#fff" stroke="${I}" stroke-width="5"/>${eye(130,119,34)}<circle cx="205" cy="80" r="8" fill="#c9f558" stroke="${I}" stroke-width="4"/>`]
 ].map(([h,t,s,c,g])=>`<a class="card" href="${h}" style="background:${c}"><svg viewBox="0 0 260 210" aria-hidden="true">${g}</svg><h3>${t}</h3><span>${s}</span></a>`).join('');
@@ -211,7 +211,7 @@ cf.onsubmit=async e=>{e.preventDefault();
   if(!online)return note('cmsg','Aperçu : le message n’a pas été envoyé. Le formulaire fonctionnera une fois la page en ligne sur Netlify.');
   $('send').disabled=true;
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf))});if(!r.ok)throw 0;cf.reset();eq();note('cmsg','Message envoyé. On te répond par e-mail.')}
-  catch{note('cmsg','L’envoi a échoué. Réessaie, ou écris à forlife12c@gmail.com.')}
+  catch{note('cmsg','L’envoi a échoué. Réessaie, ou écris à for.life12c@gmail.com.')}
   $('send').disabled=false};
 
 // Connexion : interface seulement. Branche ton service de comptes dans lf.onsubmit.
