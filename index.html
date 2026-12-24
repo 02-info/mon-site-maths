@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Contact NeoMaths</title>
+<meta name="claude:search" content="Page de contact du site de soutien scolaire NeoMaths, avec un espace de connexion pour les élèves. On déplace les sommets d'un triangle dans une bulle, on choisit e-mail, WhatsApp ou Instagram, on remplit un formulaire. Style vif : citron vert, corail, vert profond, personnages géométriques qui suivent le curseur.">
+<meta name="description" content="Une question sur les cours ou les exercices ? Contacte NeoMaths par le formulaire, par e-mail, sur WhatsApp ou sur Instagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--lime:#c9f558;--lime2:#b4e53c;--green:#0d4635;--deep:#08301f;--coral:#ff5b3e;--pink:#ffb9dc;--paper:#fff;--ink:#0a2a1d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--lime);color:var(--ink);font:500 17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(35px,5.6vw,80px)}h2{font-size:clamp(28px,3.8vw,50px)}
+p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.w{width:min(1240px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:2.5px solid var(--ink);border-radius:99px;background:var(--coral);color:var(--ink);font:800 16px/1.2 Manrope,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn.alt{background:#fff}
+
+header{position:sticky;top:0;z-index:10;padding-top:12px}
+.bar{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:26px;padding:8px 10px 8px 14px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px/1 Unbounded,sans-serif;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px}
+nav{display:flex}nav a{padding:11px 13px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{background:var(--lime)}
+.bar .login{min-height:44px;padding:8px 18px;font-size:15px;box-shadow:none;white-space:nowrap;background:var(--ink);color:#fff}
+#burger{display:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--lime);color:inherit;cursor:pointer;padding:10px}
+@media(max-width:1000px){#burger{display:block}nav{display:none;position:absolute;left:18px;right:18px;top:84px;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:10px}nav.open{display:flex}nav a{font-size:18px}}
+@media(max-width:400px){.brand span{display:none}}
+
+.hero{position:relative;padding:clamp(28px,4vw,56px) 0 104px;overflow:hidden;background:linear-gradient(#0a2a1d12 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#0a2a1d12 1px,transparent 1px) 0 0/44px 44px,var(--lime);margin-top:-90px;padding-top:calc(90px + clamp(28px,4vw,56px))}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;position:relative}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:30em;margin:22px 0 28px}
+.go{display:flex;flex-wrap:wrap;gap:16px 12px}
+#pro{position:absolute;width:min(900px,90vw);right:-160px;bottom:-60px;color:var(--lime2)}
+#tri{width:100%;max-width:590px;display:block;margin-inline:auto;overflow:visible;touch-action:pan-y}
+#tri .pt{cursor:grab;touch-action:none;outline:0}#tri .pt:active{cursor:grabbing}#tri .pt:focus-visible .h{stroke:#fff;stroke-width:8}
+#tri text{font:800 25px Unbounded,sans-serif;text-anchor:middle;dominant-baseline:central;user-select:none}
+#fact{text-align:center;font-weight:800;min-height:3.1em;font-size:16px!important;margin:8px auto 0!important}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}#tri{max-width:440px}}
+.ruler{position:absolute;inset:auto 0 0;height:66px;background:var(--coral);border-block:2.5px solid var(--ink);overflow:hidden;white-space:nowrap;background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10px);background-size:100% 13px;background-repeat:no-repeat}
+.ruler i{display:inline-block;width:100px;height:100%;border-left:2.5px solid var(--ink);padding:26px 0 0 8px;font:800 15px/1 Unbounded,sans-serif}
+
+.ch{background:var(--green);color:#fff;padding:clamp(56px,7vw,100px) 0}
+.ch .w>p{margin:14px 0 34px;font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;border-radius:36px;padding:24px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.card:hover{transform:translateY(-10px) rotate(-1.5deg)}.card:nth-child(2):hover{transform:translateY(-10px) rotate(1.5deg)}
+.card svg{width:100%;height:220px;margin-bottom:18px}
+.card h3{font-size:clamp(20px,2vw,27px)}.card span{overflow-wrap:anywhere;margin-top:8px;font-weight:700}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:clamp(84px,24vw,112px) minmax(0,1fr);column-gap:14px;align-items:center;border-radius:28px;padding:16px}.card svg{height:100px;margin:0;grid-row:span 2}.card h3{align-self:end}.card span{font-size:clamp(13px,3.7vw,17px)}.card span{align-self:start}}
+
+.wr{padding:clamp(56px,7vw,100px) 0;background:var(--pink)}
+.wr .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.wr .w>div>p{margin:16px 0 28px;max-width:28em}
+.eq{list-style:none;margin:0;padding:0;display:grid;gap:10px;font:800 17px/1.2 Unbounded,sans-serif}
+.eq li{display:flex;align-items:center;gap:14px}
+.eq b{width:46px;height:46px;flex:none;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:#fff;transition:.25s cubic-bezier(.3,1.8,.5,1)}
+.eq .ok b{background:var(--lime);transform:rotate(-12deg) scale(1.08)}
+.eq .res{border-top:3px solid var(--ink);padding-top:14px;margin-top:4px}.eq .res b{border-radius:14px}
+form{display:grid;gap:20px}
+.sheet{background:linear-gradient(90deg,transparent 30px,#ff5b3e88 30px 32px,transparent 32px),repeating-linear-gradient(#fff 0 33px,#dcebf3 33px 34px);border:2.5px solid var(--ink);border-radius:30px;padding:36px clamp(18px,3vw,40px) 36px clamp(46px,5vw,60px);box-shadow:12px 12px 0 var(--ink)}
+@media(max-width:820px){.wr .w{grid-template-columns:minmax(0,1fr)}.sheet{box-shadow:6px 6px 0 var(--ink)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}
+label.f{display:grid;gap:7px;font-weight:800}
+input:not([type=radio]),textarea,select{width:100%;min-height:52px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:500 16px/1.5 Manrope,sans-serif}
+textarea{resize:vertical;min-height:140px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:800;padding:0;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:8px 17px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:15px}
+.chips input:checked+span{background:var(--ink);color:var(--lime)}.chips input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+small{font-size:14px}.msg{font-weight:700;background:var(--lime);border-radius:16px;padding:14px 18px;overflow-wrap:anywhere}
+
+#v-login{background:var(--green);margin-top:-90px;padding:clamp(125px,10vw,140px) 0 0;overflow:hidden}
+#v-login .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;min-height:min(820px,88vh)}
+#v-login .l{color:#fff;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+#v-login h1{font-size:clamp(35px,4.6vw,64px)}.l p{margin-top:16px;font-size:19px;max-width:26em}
+#gang{display:block;width:100%;overflow:visible}
+#gang .c{transform-box:fill-box;transform-origin:50% 100%;animation:b 3.2s ease-in-out infinite alternate}#gang .c:nth-child(2n){animation-delay:-1.7s}
+@keyframes b{to{transform:scaleY(1.035) skewX(-1.5deg)}}
+.pan{background:#fff;border-radius:36px;padding:clamp(20px,3vw,40px);margin-bottom:56px;align-self:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--lime);border-radius:20px;padding:5px;margin-bottom:24px}
+.tabs button{min-height:46px;border:0;border-radius:16px;background:none;color:inherit;font:800 15px Manrope,sans-serif;cursor:pointer}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.pw{position:relative;display:block}.pw input{padding-right:98px!important}.pw button{position:absolute;right:6px;top:5px;height:42px;padding:0 12px;border:0;border-radius:12px;background:var(--pink);color:inherit;font:700 14px Manrope,sans-serif;cursor:pointer}
+@media(max-width:760px){#v-login .w{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.l #gang{max-width:420px;margin:auto}.pan{margin-bottom:40px}}
+.shut .open{display:none}.lid{display:none}.shut .lid{display:block}
+
+footer{background:var(--deep);color:#fff;padding:clamp(44px,6vw,80px) 0 28px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:32px}.ft h3{font-size:17px;margin-bottom:8px;color:var(--lime);letter-spacing:-.01em}
+.ft a:not(.brand){display:block;padding:9px 0;text-decoration:none}.ft a:not(.brand):hover{text-decoration:underline}.ft p{margin-top:16px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;border-top:1px solid #ffffff40;margin-top:36px;padding-top:20px;font-size:15px}
+@media(max-width:820px){.ft{grid-template-columns:1fr 1fr}.ft>:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="w bar">
+<a class="brand" href="https://neomaths-ysf.netlify.app/" aria-label="NeoMaths, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d4635"/><path d="M12 29V14l15 15V16" fill="none" stroke="#fff" stroke-width="4.4"/><circle cx="29.500" cy="9.500" r="2.800" fill="#c9f558"/></svg><span>NeoMaths</span></a>
+<nav id="nav" aria-label="Navigation principale"><a href="https://neomaths-ysf.netlify.app/">Accueil</a><a href="https://neomaths-ysf.netlify.app/mathematiques">Mathématiques</a><a href="https://neomaths-ysf.netlify.app/physique">Physique</a><a href="https://neomaths-ysf.netlify.app/exercices">Exercices &amp; examens</a><a href="https://neomaths-ysf.netlify.app/a-propos">À propos</a><a href="#contact" id="navc" aria-current="page">Contact</a></nav>
+<a class="btn login" href="#connexion">Se connecter</a>
+<button id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h11"/></svg></button>
+</div></header>
+
+<main id="contenu" tabindex="-1">
+<div id="v-contact">
+<section class="hero" id="contact"><svg id="pro" viewBox="0 0 900 460" aria-hidden="true"></svg>
+<div class="w"><div><h1>Parlons ensemble.</h1><p>Une question sur un cours, un exercice ou une idée pour la plateforme ? Écris-nous.</p>
+<div class="go"><a class="btn" href="#ecrire">Écrire un message</a><a class="btn alt" href="https://wa.me/212602735075">Ouvrir WhatsApp</a></div></div>
+<div><svg id="tri" viewBox="0 0 600 590" role="group" aria-label="Triangle à manipuler dans une bulle"></svg><p id="fact" aria-live="polite"></p></div></div>
+<div class="ruler" id="ruler" aria-hidden="true"></div></section>
+
+<section class="ch"><div class="w"><h2>Retrouve NeoMaths</h2><p>Choisis le canal qui te convient le mieux.</p><div class="cards" id="cards"></div></div></section>
+
+<section class="wr" id="ecrire"><div class="w"><div><h2>Envoie un message</h2><p>Décris ta question en quelques lignes. Remplis les quatre termes et l'équation est résolue.</p>
+<ul class="eq" id="eq"><li><b>•</b>Prénom</li><li><b>+</b>E-mail</li><li><b>+</b>Sujet</li><li><b>+</b>Message</li><li class="res"><b>=</b><span id="res">Encore 4 termes</span></li></ul></div>
+<form class="sheet" id="cf" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="two"><label class="f">Ton prénom<input id="c-name" name="name" autocomplete="given-name" required maxlength="100"></label><label class="f">Ton e-mail<input id="c-email" type="email" name="email" autocomplete="email" required maxlength="254"></label></div>
+<fieldset><legend>Sujet</legend><div class="chips" id="chips"><label><input type="radio" id="topic0" name="topic" value="Question sur un cours" required><span>Question sur un cours</span></label><label><input type="radio" id="topic1" name="topic" value="Exercice ou corrigé" required><span>Exercice ou corrigé</span></label><label><input type="radio" id="topic2" name="topic" value="Suggestion pour NeoMaths" required><span>Suggestion pour NeoMaths</span></label><label><input type="radio" id="topic3" name="topic" value="Autre" required><span>Autre</span></label></div></fieldset>
+<label class="f">Ton message<textarea id="c-msg" name="message" rows="5" required maxlength="2000" aria-describedby="priv"></textarea></label>
+<small id="priv">Évite de partager des informations privées. Ton e-mail sert à te répondre.</small>
+<button class="btn" id="send">Envoyer le message</button><p class="msg" id="cmsg" role="status" hidden></p></form></div></section>
+</div>
+
+<div id="v-login" hidden><div class="w"><div class="l"><div><h1 id="lh">Content de te revoir.</h1><p id="lp">Connecte-toi pour retrouver tes cours et tes exercices. Promis, on ne regarde pas ton mot de passe.</p></div><svg id="gang" viewBox="0 0 640 400" aria-hidden="true"></svg></div>
+<div class="pan"><div class="tabs"><button id="t-in" aria-pressed="true">Se connecter</button><button id="t-up" aria-pressed="false">Créer un compte</button></div>
+<form id="lf"><div class="two" id="extra" hidden><label class="f">Ton prénom<input id="l-name" autocomplete="given-name"></label><label class="f">Ta classe<select id="l-level"><option>1APIC</option><option>2APIC</option><option>3APIC</option></select></label></div>
+<label class="f">Ton e-mail<input id="l-email" type="email" autocomplete="email" required></label>
+<div><label class="f" for="l-pass">Mot de passe</label><span class="pw" style="margin-top:7px"><input id="l-pass" type="password" autocomplete="current-password" required minlength="8"><button type="button" id="eye" aria-pressed="false">Afficher</button></span></div>
+<button class="btn" id="lsend">Se connecter</button><p class="msg" id="lmsg" role="status" hidden></p><a href="#contact">Un souci de connexion ? Écris-nous</a></form></div></div></div>
+</main>
+
+<footer><div class="w"><div class="ft"><div><a class="brand" href="https://neomaths-ysf.netlify.app/">NeoMaths</a><p>Comprendre, apprendre et réussir.<br>Le soutien scolaire au collège.</p></div>
+<div><h3>Apprendre</h3><a href="https://neomaths-ysf.netlify.app/mathematiques">Mathématiques</a><a href="https://neomaths-ysf.netlify.app/physique">Physique-chimie</a><a href="https://neomaths-ysf.netlify.app/exercices">Exercices &amp; examens</a></div>
+<div><h3>NeoMaths</h3><a href="https://neomaths-ysf.netlify.app/a-propos">Notre approche</a><a href="#contact">Nous contacter</a><a href="#connexion">Se connecter</a></div>
+<div><h3>Restons en contact</h3><a href="mailto:elghizlanyyou43@gmail.com">E-mail</a><a href="https://wa.me/212602735075">WhatsApp</a><a href="https://www.instagram.com/neomaths23/">Instagram</a></div></div>
+<div class="end"><span>© NeoMaths</span><span>Mathématiques, physique-chimie, collège</span></div></div></footer>
+
+<script>{
+// Le formulaire est actif sur toute adresse .netlify.app. Ajoute ici ton domaine personnalisé.
+const LIVE=[],online=location.hostname.endsWith('.netlify.app')||LIVE.includes(location.hostname);
+const $=i=>document.getElementById(i),I='#0a2a1d',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const eye=(x,y,r)=>`<g><g class="open"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${I}" stroke-width="4"/><circle class="pu" data-r="${r*.42}" cx="${x}" cy="${y}" r="${r*.5}" fill="${I}"/></g><path class="lid" d="M${x-r} ${y}q${r} ${r} ${2*r} 0" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/></g>`;
+
+// Décor : rapporteur et règle
+let p='<path d="M30 440a420 420 0 0 1 840 0ZM250 440a200 200 0 0 1 400 0Z" fill="currentColor" fill-rule="evenodd"/>';
+for(let a=0;a<=180;a+=5){const c=-Math.cos(a*Math.PI/180),s=-Math.sin(a*Math.PI/180),l=a%10?20:40;p+=`<path d="M${450+c*420} ${440+s*420}L${450+c*(420-l)} ${440+s*(420-l)}" stroke="#c9f558" stroke-width="4"/>`}
+$('pro').innerHTML=p;
+$('ruler').innerHTML=Array.from({length:40},(_,i)=>`<i>${i}</i>`).join('');
+
+// Cartes
+$('cards').innerHTML=[
+['mailto:elghizlanyyou43@gmail.com','E-mail','elghizlanyyou43@gmail.com','#ffb9dc',`<rect x="25" y="40" width="210" height="140" rx="20" fill="#fff" stroke="${I}" stroke-width="5"/><path d="M29 52 130 122 231 52" fill="#ff5b3e" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(100,72,17)+eye(160,72,17)}<path d="M112 146q18 16 36 0" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`],
+['https://wa.me/212602735075','WhatsApp','Ouvrir la conversation','#c9f558',`<path d="M52 190l14-42a86 82 0 1 1 32 28Z" fill="#1fae5d" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>${eye(112,90,20)+eye(162,90,20)}<path d="M108 130q29 34 58 0Z" fill="${I}" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`],
+['https://www.instagram.com/neomaths23/','Instagram','@neomaths23','#ff5b3e',`<path d="M88 56l12-24h60l12 24" fill="#ffb9dc" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><rect x="28" y="54" width="204" height="130" rx="26" fill="#ffb9dc" stroke="${I}" stroke-width="5"/><circle cx="130" cy="119" r="52" fill="#fff" stroke="${I}" stroke-width="5"/>${eye(130,119,34)}<circle cx="205" cy="80" r="8" fill="#c9f558" stroke="${I}" stroke-width="4"/>`]
+].map(([h,t,s,c,g])=>`<a class="card" href="${h}" style="background:${c}"><svg viewBox="0 0 260 210" aria-hidden="true">${g}</svg><h3>${t}</h3><span>${s}</span></a>`).join('');
+
+// Personnages de la connexion
+$('gang').innerHTML=`<g class="c"><rect x="180" y="40" width="170" height="370" rx="26" fill="#ffb9dc"/>${eye(240,105,22)+eye(300,105,22)}<path d="M250 155h40" stroke="${I}" stroke-width="6" stroke-linecap="round"/></g>
+<g class="c"><path d="M20 410 165 150q12-20 24 0L334 410Z" fill="#ff5b3e"/>${eye(150,262,21)+eye(206,262,21)}<path d="M156 306q22 24 44 0" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/></g>
+<g class="c"><path d="M370 410V165a75 75 0 0 1 150 0V410Z" fill="#fff"/>${eye(420,168,18)+eye(470,168,18)}<circle cx="445" cy="212" r="11" fill="${I}"/></g>
+<g class="c"><path d="M300 410a165 165 0 0 1 330 0Z" fill="#c9f558"/>${eye(435,330,20)+eye(495,330,20)}<path d="M435 368q30 26 60 0Z" fill="${I}"/></g>`;
+
+// Triangle inscrit : positions paires, donc angles entiers et somme exacte de 180°
+const T=[-80,150,30],D=[...T],N='ABC',O=[300,275],R=235,pos=(t,r=R)=>[O[0]+r*Math.cos(t*Math.PI/180),O[1]+r*Math.sin(t*Math.PI/180)];
+const mod=x=>((x%360)+360)%360;
+const angs=t=>t.map((x,i)=>{const b=t[(i+1)%3],c=t[(i+2)%3],arc=mod(c-b);return mod(x-b)<arc?(360-arc)/2:arc/2});
+$('tri').innerHTML=`<path d="M120 440 70 582 262 507Z" fill="${I}" stroke="${I}" stroke-width="10" stroke-linejoin="round"/><circle cx="300" cy="275" r="240" fill="#0d4635" stroke="${I}" stroke-width="10"/><path id="body" fill="#ff5b3e" stroke="${I}" stroke-width="7" stroke-linejoin="round"/><g id="arcs"></g><g id="face">${eye(-27,-8,22)+eye(27,-8,22)}<path d="M-20 28q20 22 40 0Z" fill="${I}" stroke="${I}" stroke-width="5" stroke-linejoin="round"/></g>`+[0,1,2].map(i=>`<g class="pt" id="p${i}" tabindex="0" role="slider" aria-label="Sommet ${N[i]}" aria-valuemin="0" aria-valuemax="360"><circle r="46" fill="transparent"/><circle class="h" r="33" fill="#c9f558" stroke="${I}" stroke-width="6"/><text fill="${I}">${N[i]}</text></g>`).join('')+[0,1,2].map(i=>`<text id="a${i}" fill="#fff" stroke="${I}" stroke-width="7" paint-order="stroke" pointer-events="none"></text>`).join('');
+function draw(){
+  const P=D.map(t=>pos(t)),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),L=[d(P[1],P[2]),d(P[0],P[2]),d(P[0],P[1])],S=L[0]+L[1]+L[2];
+  const c=[0,1].map(k=>(L[0]*P[0][k]+L[1]*P[1][k]+L[2]*P[2][k])/S),area=Math.abs((P[1][0]-P[0][0])*(P[2][1]-P[0][1])-(P[2][0]-P[0][0])*(P[1][1]-P[0][1]))/2;
+  $('body').setAttribute('d','M'+P.map(q=>q.join(' ')).join('L')+'Z');
+  $('face').setAttribute('transform',`translate(${c}) scale(${Math.min(1.1,2*area/S/105)})`);
+  const A=angs(T);
+  $('arcs').innerHTML=P.map((q,i)=>{const u=[1,2].map(k=>{const o=P[(i+k)%3],l=d(q,o);return[(o[0]-q[0])/l,(o[1]-q[1])/l]}),s=62,e=u.map(v=>[q[0]+v[0]*s,q[1]+v[1]*s]);
+    if(A[i]===90)return`<path d="M${q}L${e[0]}L${[q[0]+(u[0][0]+u[1][0])*s,q[1]+(u[0][1]+u[1][1])*s]}L${e[1]}Z" fill="#c9f558" stroke="${I}" stroke-width="5"/>`;
+    return`<path d="M${q}L${e[0]}A${s} ${s} 0 0 ${u[0][0]*u[1][1]-u[0][1]*u[1][0]>0?1:0} ${e[1]}Z" fill="#ffb9dc" stroke="${I}" stroke-width="5"/>`}).join('');
+  P.forEach((q,i)=>{$('p'+i).setAttribute('transform',`translate(${q})`);const l=d(q,c),a=$('a'+i);a.setAttribute('x',q[0]+(c[0]-q[0])/l*84);a.setAttribute('y',q[1]+(c[1]-q[1])/l*84);a.textContent=A[i]+'°'});
+}
+function say(){const A=angs(T),u=new Set(A).size,k=A.indexOf(90);
+  $('fact').textContent=`${A[0]}° + ${A[1]}° + ${A[2]}° = 180°. `+(k>=0?`Rectangle en ${N[k]} : l'hypoténuse est un diamètre du cercle !`:u===1?'Équilatéral, parfait !':u===2?'Isocèle ! Et un angle droit, tu y arrives ?':'Fais glisser A, B ou C pour trouver un angle droit.');
+  A.forEach((a,i)=>{$('p'+i).setAttribute('aria-valuenow',mod(T[i]));$('p'+i).setAttribute('aria-valuetext',`angle ${a} degrés`)})}
+let run=0;
+function tick(){let m=0;D.forEach((x,i)=>{const e=mod(T[i]-x+180)-180;if(still||Math.abs(e)<.1)D[i]=T[i];else{D[i]=x+e*.3;m=1}});draw();run=m?requestAnimationFrame(tick):0}
+function move(i,t){const n=[...T];n[i]=Math.round(t/2)*2;if(Math.min(...angs(n))<28||n[i]===T[i])return;
+  // un sommet ne traverse pas les autres
+  if((mod(n[1]-n[0])<mod(n[2]-n[0]))!==(mod(T[1]-T[0])<mod(T[2]-T[0])))return;
+  T[i]=n[i];say();if(!run)run=requestAnimationFrame(tick)}
+[0,1,2].forEach(i=>{const g=$('p'+i);
+  g.onpointerdown=e=>g.setPointerCapture(e.pointerId);
+  g.onpointermove=e=>{if(!g.hasPointerCapture(e.pointerId))return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('tri').getScreenCTM().inverse());move(i,Math.atan2(q.y-O[1],q.x-O[0])*180/Math.PI)};
+  g.onkeydown=e=>{const s={ArrowRight:2,ArrowUp:2,ArrowLeft:-2,ArrowDown:-2}[e.key];if(s){e.preventDefault();move(i,T[i]+s)}}});
+draw();say();
+
+// Les yeux suivent le pointeur
+let mx=0,my=0,q=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;q=q||requestAnimationFrame(()=>{q=0;
+  const all=[...document.querySelectorAll('.pu')].map(c=>[c,c.previousElementSibling.getBoundingClientRect()]);
+  for(const[c,b]of all){if(!b.width)continue;const x=mx-b.x-b.width/2,y=my-b.y-b.height/2,l=Math.hypot(x,y)||1,r=c.dataset.r*Math.min(1,l/60);c.setAttribute('transform',`translate(${x/l*r} ${y/l*r})`)}})});
+
+// Équation du formulaire
+const cf=$('cf'),eq=()=>{const v=[$('c-name').value.trim(),$('c-email').value&&$('c-email').validity.valid,cf.querySelector('[name=topic]:checked'),$('c-msg').value.trim()].map(Boolean),n=v.filter(x=>!x).length;
+  [...$('eq').children].forEach((li,i)=>{const k=i<4?v[i]:!n;li.classList.toggle('ok',k);li.firstChild.textContent=k?'✓':'•+++='[i]});$('res').textContent=n?`Encore ${n} terme${n>1?'s':''}`:'Prêt à envoyer !'};
+cf.addEventListener('input',eq);cf.addEventListener('change',eq);eq();
+const note=(id,t)=>{$(id).hidden=false;$(id).textContent=t};
+cf.onsubmit=async e=>{e.preventDefault();
+  if(!online)return note('cmsg','Aperçu : le message n’a pas été envoyé. Le formulaire fonctionnera une fois la page en ligne sur Netlify.');
+  $('send').disabled=true;
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf))});if(!r.ok)throw 0;cf.reset();eq();note('cmsg','Message envoyé. On te répond par e-mail.')}
+  catch{note('cmsg','L’envoi a échoué. Réessaie, ou écris à elghizlanyyou43@gmail.com.')}
+  $('send').disabled=false};
+
+// Connexion : interface seulement. Branche ton service de comptes dans lf.onsubmit.
+let up=false;const pass=$('l-pass'),lids=()=>$('gang').classList.toggle('shut',document.activeElement===pass&&pass.type==='password');
+const mode=u=>{up=u;$('t-in').setAttribute('aria-pressed',!u);$('t-up').setAttribute('aria-pressed',u);$('extra').hidden=!u;$('l-name').required=u;pass.autocomplete=u?'new-password':'current-password';$('lsend').textContent=u?'Créer mon compte':'Se connecter';$('lh').textContent=u?'Rejoins la bande.':'Content de te revoir.';$('lp').textContent=u?'Crée ton compte avec ton prénom et ta classe. Choisis un mot de passe d’au moins 8 caractères.':'Connecte-toi pour retrouver tes cours et tes exercices. Promis, on ne regarde pas ton mot de passe.';$('lmsg').hidden=true};
+$('t-in').onclick=()=>mode(false);$('t-up').onclick=()=>mode(true);
+pass.onfocus=pass.onblur=lids;
+$('eye').onclick=()=>{const s=pass.type==='password';pass.type=s?'text':'password';$('eye').textContent=s?'Masquer':'Afficher';$('eye').setAttribute('aria-pressed',s);pass.focus();lids()};
+$('lf').onsubmit=e=>{e.preventDefault();pass.value='';note('lmsg','Aperçu : les comptes ne sont pas encore activés. Rien n’a été envoyé ni enregistré.')};
+
+// Vues
+const view=()=>{const l=location.hash==='#connexion';$('v-login').hidden=!l;$('v-contact').hidden=l;$('navc').toggleAttribute('aria-current',!l);if(!l)$('navc').setAttribute('aria-current','page');$('nav').classList.remove('open');$('burger').setAttribute('aria-expanded',false);
+  if(l)scrollTo(0,0);else if(location.hash==='#ecrire')$('ecrire').scrollIntoView();else if(location.hash==='#contact')scrollTo(0,0)};
+addEventListener('hashchange',view);view();
+$('burger').onclick=()=>$('burger').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
